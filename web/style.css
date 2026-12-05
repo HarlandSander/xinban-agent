@@ -18,3 +18,164 @@
 a.btn-link{display:block;text-align:center;text-decoration:none;box-sizing:border-box;
  padding:11px 16px;border-radius:12px;background:#eaf7f1;color:#0e8f7a;font-weight:600;font-size:14px}
 a.btn-link:active{background:#dcf1e8}
+
+/* ============================================================
+   新组件：顶部栏 / 分类条 / 动作卡片增强 / 音乐中心
+   ============================================================ */
+.topbar-actions{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:0}
+.device-pill{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+ padding:9px 14px;border-radius:22px;font-size:13px;font-weight:600;color:var(--ink);
+ max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt{min-width:0}
+.brand-txt b{display:block;font-size:19px;line-height:1.25;white-space:nowrap;letter-spacing:.2px}
+.brand-txt small{display:block;color:var(--muted);font-size:11px;line-height:1.3;white-space:nowrap}
+
+.cat-chips{display:flex;gap:9px;overflow-x:auto;padding:2px 0 10px;
+ -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat-chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;white-space:nowrap;border-radius:20px;padding:9px 18px;font-size:13px;
+ background:#fff;border:1px solid var(--line);color:#4c635b;font-weight:600}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 14px #17b88a33}
+
+.search-row{margin-bottom:12px}
+.search-row input{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+ font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
+.search-row input:focus{border-color:#9fe3cd;box-shadow:0 0 0 3px #17b88a18}
+
+.action-card{position:relative}
+.card-txt{min-width:0;flex:1}
+.card-txt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav-btn{position:absolute;top:6px;right:6px;border:0;background:transparent;color:#cbd8d2;
+ font-size:16px;line-height:1;padding:6px;border-radius:50%}
+.fav-btn.on{color:#f2b64e}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 0}
+
+.queue-bar{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));z-index:5;
+ display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+ border-radius:16px;padding:10px 12px;margin-top:16px;box-shadow:0 8px 22px #1c574014}
+.queue-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.queue-info small{font-size:10px;color:var(--muted)}
+.queue-info b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue-btns{display:flex;gap:6px;flex:0 0 auto}
+.queue-btns button{padding:9px 13px;font-size:12.5px;border-radius:11px}
+
+/* 音乐中心 */
+.player-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.player-top{display:flex;align-items:center;gap:14px}
+.cover{width:64px;height:64px;flex:0 0 auto;border-radius:18px;display:grid;place-items:center;
+ font-size:27px;color:#0e8f7a;background:linear-gradient(135deg,#e9fbf3,#d8f1ff)}
+.player-meta{min-width:0}
+.player-meta b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-meta small{display:block;margin-top:3px;color:var(--muted);font-size:11.5px}
+.progress-wrap{display:flex;align-items:center;gap:9px;margin:15px 0 4px;font-size:11px;color:var(--muted)}
+.progress-wrap input[type=range]{flex:1;min-width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;
+ background:#e3ece8;outline:none;padding:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+ background:var(--green);box-shadow:0 1px 4px #17b88a66;cursor:pointer}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin:8px 0 14px}
+.player-controls button{border:1px solid var(--line);background:#fff;border-radius:50%;
+ width:46px;height:46px;font-size:15px;display:grid;place-items:center;padding:0}
+.player-controls .play{width:58px;height:58px;font-size:19px;background:var(--green);
+ border-color:var(--green);color:#fff;box-shadow:0 8px 18px #17b88a44}
+.player-controls .playing{background:#0fa27b}
+.player-row{display:flex;align-items:center;gap:10px}
+.player-row input[type=range]{flex:1;min-width:0}
+.ghost{border:1px dashed #bfe0d3;background:#f3fbf7;color:#10886a;font-weight:600;
+ padding:9px 13px;border-radius:12px;font-size:12.5px;white-space:nowrap;flex:0 0 auto}
+.track-list{display:flex;flex-direction:column;gap:8px}
+.track-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;
+ border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.track-item.on{border-color:#9fe3cd;background:#f2fbf7}
+.track-no{width:20px;flex:0 0 auto;text-align:center;color:var(--muted);font-size:11px}
+.track-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.track-name b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-name small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-tag{flex:0 0 auto;font-size:10.5px;color:#128c69;background:var(--green2);
+ padding:3px 8px;border-radius:10px}
+.credit{font-size:11px;color:#9fb2ab;text-align:center;margin:16px 0 4px;line-height:1.6}
+
+/* ============================================================
+   移动端适配（≤860px），PC 端布局不受影响
+   ============================================================ */
+@media (max-width:860px){
+  .app-shell{width:100%;max-width:100%;padding:0 16px calc(92px + env(safe-area-inset-bottom));
+   min-height:100vh;min-height:100dvh}
+
+  /* 顶部栏：不再固定高度，压缩字号，避免与设备栏挤在一起 */
+  .topbar{height:auto;min-height:62px;padding:10px 0;gap:10px;flex-wrap:nowrap}
+  .brand{gap:8px;min-width:0}
+  .brand .logo{font-size:27px;flex:0 0 auto}
+  .brand-txt b{font-size:16px}
+  .brand-txt small{font-size:10px}
+  .device-pill{max-width:92px;padding:7px 11px;font-size:11.5px}
+  .icon-btn{width:36px;height:36px;font-size:15px;flex:0 0 auto}
+
+  .page{width:100%;max-width:100%;padding:18px 0 0}
+
+  /* 首页 */
+  .hero-grid{grid-template-columns:1fr;gap:14px;min-height:0}
+  .robot-card{min-height:236px}
+  .quick-actions{flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  .quick-actions button{flex:1 1 30%;min-width:0;padding:11px 8px;font-size:12.5px;white-space:nowrap;
+   overflow:hidden;text-overflow:ellipsis}
+  .connect-cards{grid-template-columns:1fr;gap:10px}
+  .connect-cards button{padding:14px}
+  .section-title{margin:16px 0 10px}
+
+  /* 动作中心：两列自适应，卡片内边距收窄 */
+  .action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .action-card{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border-radius:16px}
+  .action-card .emoji{width:40px;height:40px;border-radius:12px;font-size:21px}
+  .action-card b{font-size:13px}
+  .action-card small{font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;
+   text-overflow:ellipsis;display:block}
+  .action-card .play{display:none}
+  .compact-card{padding:12px}
+
+  /* 遥控器 / 陪伴 / 设置：单列 */
+  .remote-layout{grid-template-columns:1fr;gap:18px;padding:18px}
+  .companion-layout{grid-template-columns:1fr;gap:12px}
+  .scene-list{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .scene-robot{width:54px;height:54px;font-size:26px;border-radius:14px}
+  .scene-list b{flex:1 1 100%;order:-1;font-size:13px;margin-bottom:2px}
+  .scene-list button{flex:1 1 calc(50% - 6px);text-align:center;font-size:12px;padding:10px 8px}
+  .settings-grid{grid-template-columns:1fr}
+  .chat{min-height:320px;padding:16px}
+  .bubble{max-width:86%}
+
+  /* 底部导航：五项等分 + 适配系统手势区 */
+  .bottom-nav{height:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));align-items:stretch}
+  .bottom-nav button{flex:1 1 0;min-width:0;padding:6px 2px;font-size:10.5px;gap:2px}
+  .bottom-nav button span{font-size:18px}
+
+  /* 浮层避让 */
+  .install-bar{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100% - 32px)}
+  .queue-bar{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+  .page-heading{margin-bottom:16px}
+  .page-heading h1{font-size:21px}
+  .page-heading p{font-size:12px}
+  .player-card{padding:16px}
+}
+
+@media (max-width:380px){
+  .brand-txt small{display:none}
+  .device-pill{max-width:84px}
+  .quick-actions button{flex:1 1 46%}
+  .queue-info b{font-size:11.5px}
+}
+
+/* 全局防溢出基础 */
+html,body{width:100%;min-height:100%;margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{overflow-y:auto}
+
+/* 移动端：连接方式卡片改成紧凑横排，避免过高留白 */
+@media (max-width:860px){
+  .connect-cards button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
+   column-gap:12px;row-gap:2px;align-items:center;padding:14px 16px;text-align:left}
+  .connect-cards button span{grid-row:1 / span 2;font-size:22px;line-height:1}
+  .connect-cards button b{font-size:14px;align-self:end}
+  .connect-cards button small{font-size:11px;align-self:start}
+}

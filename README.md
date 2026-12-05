@@ -1,4 +1,4 @@
-# 心伴 Agent v0.1.2
+# 心伴 Agent v0.1.3
 
 **安卓 APK 扫码直下 · Windows 免安装 EXE · 国内 Gitee 直连**
 
@@ -69,3 +69,13 @@ APK 是原生 WebView 外壳（`com.xinban.agent`，minSdk 21 / targetSdk 35，R
 
 ## 八、发布流程说明
 详见 `DEPLOY_GITHUB_GITEE_ANDROID.md`。Windows EXE 由 GitHub Actions 在 `v0.1.1` Release 发布后自动构建，构建产物同步上传到 Gitee 发行版附件作为国内主下载源；Android 使用 HTTPS PWA 安装，不是 APK。
+
+---
+
+## 更新日志
+
+### v0.1.3
+- 移动端整体适配：顶部栏不再固定高度、分类条可横向滑动、动作卡片两列自适应、底部导航适配系统手势区，320–414px 宽度零横向溢出。
+- 动作中心升级：分类筛选（全部 / 日常互动 / 舞蹈 / 收藏）、关键词搜索、卡片收藏（本地保存）、队列条吸底显示。
+- 新增音乐中心：10 首离线曲库（Kevin MacLeod，CC BY 4.0），进度条 / 音量 / 上一首下一首 / 随机播放，可与动作队列联动「与机器人共舞」。
+- PC 端保持原有响应式两栏布局不变。
