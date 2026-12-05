@@ -30,19 +30,9 @@
   }
 
   /* ---------------- 动作中心 ---------------- */
-  var MOTIONS = [
-    { name: '挥手', emoji: '👋', cat: '日常互动', desc: '抬手打招呼' },
-    { name: '鞠躬', emoji: '🙇', cat: '日常互动', desc: '礼貌问好' },
-    { name: '欢呼', emoji: '🙌', cat: '日常互动', desc: '庆祝一下' },
-    { name: '拥抱', emoji: '🤗', cat: '日常互动', desc: '张开双臂' },
-    { name: '点头', emoji: '😊', cat: '日常互动', desc: '表示同意' },
-    { name: '比心', emoji: '🫶', cat: '日常互动', desc: '送出小心心' },
-    { name: '舞蹈', emoji: '💃', cat: '舞蹈', desc: '来一段律动' },
-    { name: '转圈', emoji: '🌀', cat: '舞蹈', desc: '原地旋转' },
-    { name: '摆手舞', emoji: '🎵', cat: '舞蹈', desc: '配合音乐摆动' },
-    { name: '慢摇', emoji: '🕺', cat: '舞蹈', desc: '放松摇摆' }
-  ];
-
+  /* 动作库来自乐聚官方控制台（blockly/lejublocks），由 actions.json 提供 */
+  var LIB = [];            // [{id,name,cat,emoji,frames:[[16 角度]],n,dur}]
+  var LIB_MAP = {};
   var FAV_KEY = 'xinban.favorites';
   var favs = [];
   try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch (e) { favs = []; }
@@ -60,36 +50,49 @@
 
   var curCat = '全部', curKey = '';
 
-  function cardHtml(m, compact) {
+  function cardHtml(m) {
     var on = isFav(m.name);
-    return '<div class="action-card' + (compact ? ' compact-card' : '') + '" onclick="addQueue(\'' + m.name + '\')">' +
+    var meta = m.n ? (m.n + ' 帧 · ' + m.dur + 's') : '仅 WiFi 可执行';
+    return '<div class="action-card" data-id="' + m.id + '" role="button" tabindex="0">' +
       '<div class="emoji">' + m.emoji + '</div>' +
-      '<div class="card-txt"><b>' + m.name + '</b><small>' + m.desc + '</small></div>' +
-      (compact ? '' : '<button class="fav-btn' + (on ? ' on' : '') + '" onclick="event.stopPropagation();toggleFav(\'' + m.name + '\')" aria-label="收藏">' + (on ? '★' : '☆') + '</button>') +
+      '<div class="card-txt"><b>' + m.name + '</b><small>' + meta + '</small></div>' +
+      '<button class="fav-btn' + (on ? ' on' : '') + '" data-fav="' + m.name + '" aria-label="收藏">' +
+      (on ? '★' : '☆') + '</button>' +
       '</div>';
   }
 
-  function renderActions() {
-    var list = MOTIONS.filter(function (m) {
+  function visibleList() {
+    return LIB.filter(function (m) {
       if (curCat === '收藏') return isFav(m.name);
       if (curCat !== '全部' && m.cat !== curCat) return false;
       return true;
     }).filter(function (m) {
       if (!curKey) return true;
-      return (m.name + m.desc + m.cat).toLowerCase().indexOf(curKey) > -1;
+      return (m.name + m.cat + m.id).toLowerCase().indexOf(curKey) > -1;
     });
+  }
+
+  function renderActions() {
+    var list = visibleList();
 
     var grid = document.getElementById('actionGrid');
     var empty = document.getElementById('actionEmpty');
-    if (grid) grid.innerHTML = list.map(function (m) { return cardHtml(m, false); }).join('');
-    if (empty) empty.hidden = list.length > 0;
+    if (grid) grid.innerHTML = list.map(cardHtml).join('');
+    if (empty) {
+      empty.hidden = list.length > 0;
+      if (!list.length && !LIB.length) empty.textContent = '动作库加载失败，请检查网络后刷新';
+    }
 
     var quick = document.getElementById('quickGrid');
     if (quick) {
       var tops = favs.length
-        ? MOTIONS.filter(function (m) { return isFav(m.name); }).slice(0, 3)
-        : MOTIONS.slice(0, 3);
-      quick.innerHTML = tops.map(function (m) { return cardHtml(m, true); }).join('');
+        ? LIB.filter(function (m) { return isFav(m.name); }).slice(0, 3)
+        : LIB.slice(0, 3);
+      quick.innerHTML = tops.map(function (m) {
+        return '<div class="action-card compact-card" data-id="' + m.id + '" role="button" tabindex="0">' +
+          '<div class="emoji">' + m.emoji + '</div>' +
+          '<div class="card-txt"><b>' + m.name + '</b><small>' + (m.n ? m.n + ' 帧' : '仅 WiFi') + '</small></div></div>';
+      }).join('');
     }
     renderQueue();
   }
@@ -122,6 +125,33 @@
     });
   }
 
+  /* 卡片：点击立即执行 / 长按入队 / 星标收藏 —— 用事件委托，避免每张卡绑定 */
+  var pressTimer = null, longPressed = false;
+  document.addEventListener('pointerdown', function (e) {
+    var card = e.target.closest ? e.target.closest('.action-card') : null;
+    if (!card) return;
+    longPressed = false;
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(function () {
+      longPressed = true;
+      var m = LIB_MAP[card.dataset.id];
+      if (m) { queue.push(m.name); renderQueue(); window.toast('已加入队列：' + m.name); }
+    }, 550);
+  }, true);
+  document.addEventListener('pointerup', function () { clearTimeout(pressTimer); }, true);
+  document.addEventListener('pointercancel', function () { clearTimeout(pressTimer); }, true);
+  document.addEventListener('pointermove', function () { clearTimeout(pressTimer); }, true);
+
+  document.addEventListener('click', function (e) {
+    var fav = e.target.closest ? e.target.closest('.fav-btn') : null;
+    if (fav) { window.toggleFav(fav.dataset.fav); return; }
+    var card = e.target.closest ? e.target.closest('.action-card') : null;
+    if (!card) return;
+    if (longPressed) { longPressed = false; return; }
+    var m = LIB_MAP[card.dataset.id];
+    if (m) execAction(m);
+  });
+
   function renderQueue() {
     var el = document.getElementById('queueText');
     if (!el) return;
@@ -140,10 +170,65 @@
     window.toast('动作队列已清空');
   };
 
+  /* 执行单个动作：优先按帧下发（电脑 USB 桥），否则按名称下发（机器人 ROS） */
+  function execAction(m) {
+    if (!base) { window.toast('请先在「我的」里连接机器人服务'); return; }
+    if (!m.n) { window.toast('「' + m.name + '」缺少帧数据，只能由机器人按名称执行'); }
+    window.toast('执行中：' + m.name);
+    var body = { name: m.name, frames: m.frames, hold: 360, wait: Math.ceil((m.dur || 2) + 3) };
+    fetch(base + '/api/play', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); })
+      .then(function (d) {
+        window.toast(d && d.ok ? ('「' + m.name + '」' + (d.msg || '已执行')) : ('执行失败：' + ((d && d.msg) || '未知错误')));
+      })
+      .catch(function (e) { window.toast('下发失败：' + e.message); });
+  }
+  window.execAction = execAction;
+
   window.playQueue = function () {
     if (!queue.length) { window.toast('请先选择动作'); return; }
-    window.toast('动作库尚未导入实机验证帧，暂不发送指令');
+    if (!base) { window.toast('请先在「我的」里连接机器人服务'); return; }
+    var names = queue.slice();
+    queue = [];
+    renderQueue();
+    var i = 0;
+    (function next() {
+      if (i >= names.length) { window.toast('队列执行完毕'); return; }
+      var m = LIB_MAP[names[i]] || { name: names[i], frames: [], n: 0, dur: 3 };
+      i++;
+      var body = { name: m.name, frames: m.frames, hold: 360, wait: Math.ceil((m.dur || 3) + 3) };
+      window.toast('队列 ' + i + '/' + names.length + '：' + m.name);
+      fetch(base + '/api/play', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (r) { return r.json(); }).then(function () {
+        setTimeout(next, 700);
+      }).catch(function () { setTimeout(next, 700); });
+    })();
   };
+
+  /* 载入官方动作库 */
+  function loadLibrary() {
+    fetch('./actions.json?t=' + Date.now())
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        LIB = (d || []).filter(function (x) { return x && x.name; });
+        LIB_MAP = {};
+        LIB.forEach(function (x) { LIB_MAP[x.id] = x; LIB_MAP[x.name] = x; });
+        var cnt = document.getElementById('libCount');
+        if (cnt) cnt.textContent = '乐聚官方动作库 · ' + LIB.length + ' 个动作';
+        renderActions();
+      })
+      .catch(function () {
+        var cnt = document.getElementById('libCount');
+        if (cnt) cnt.textContent = '动作库加载失败';
+        renderActions();
+      });
+  }
 
   /* ---------------- 音乐中心 ---------------- */
   var TRACKS = [
@@ -259,10 +344,11 @@
       if (shuffle) shuffle.addEventListener('click', function () { play(Math.floor(Math.random() * TRACKS.length)); });
       var dance = document.getElementById('danceBtn');
       if (dance) dance.addEventListener('click', function () {
-        if (!connected) { window.toast('先连接机器人，再让它跟着音乐摆动'); return; }
-        if (queue.indexOf('摆手舞') < 0) queue.push('摆手舞');
-        renderQueue();
-        window.toast('已加入「摆手舞」；动作帧未实机验证，暂不发送');
+        if (!base) { window.toast('先在「我的」里连接机器人，再让它跟着音乐动'); return; }
+        var m = LIB_MAP['前倒地舞蹈'] || LIB_MAP['慢摇手臂'] || LIB[0];
+        if (!m) { window.toast('动作库还没加载好，稍后再试'); return; }
+        window.toast('跟着音乐来一段：' + m.name);
+        execAction(m);
       });
       var count = document.getElementById('musicCount');
       if (count) count.textContent = TRACKS.length + ' 首';
@@ -291,12 +377,17 @@
     var input = document.getElementById('serverUrl');
     var u = input ? input.value.trim() : '';
     if (!u) { window.toast('请先填写机器人服务网址'); window.showPage('profile'); return; }
+    if (!/^https?:\/\//.test(u)) u = 'http://' + u;
     base = u.replace(/\/$/, '');
+    if (location.protocol === 'https:' && /^http:\/\//.test(base)) {
+      window.toast('浏览器不允许 HTTPS 页面访问 http 地址，请用「心伴」App 连接');
+    }
     fetch(base + '/api/status')
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.ok) throw new Error('服务未就绪');
         setConnected(true, '网址连接');
+        try { localStorage.setItem('xinban.base', base); } catch (e) {}
         var msg = document.getElementById('connectMsg');
         if (msg) msg.textContent = '已连接：' + base;
         window.toast('网址服务连接成功');
@@ -356,8 +447,15 @@
   }
 
   /* ---------------- 启动 ---------------- */
-  renderActions();
+  loadLibrary();
   Music.bind();
+
+  /* 回填上次连接地址 */
+  try {
+    var last = localStorage.getItem('xinban.base');
+    var inp = document.getElementById('serverUrl');
+    if (last && inp && !inp.value) inp.value = last;
+  } catch (e) {}
 
   var hash = (location.hash || '').replace('#', '');
   if (hash && document.getElementById(hash)) window.showPage(hash);

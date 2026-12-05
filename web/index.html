@@ -100,20 +100,27 @@
 
     <section id="actions" class="page">
       <div class="page-heading">
-        <div><h1>动作中心</h1><p>把喜欢的动作加入队列</p></div>
+        <div><h1>动作中心</h1><p id="libCount">乐聚官方动作库 · 载入中</p></div>
         <button class="icon-btn" id="searchToggle" aria-label="搜索">⌕</button>
       </div>
 
       <div class="search-row" id="searchRow" hidden>
-        <input id="actionSearch" type="search" placeholder="搜索动作，例如：挥手" autocomplete="off">
+        <input id="actionSearch" type="search" placeholder="搜索动作，例如：俯卧撑" autocomplete="off">
       </div>
 
       <div class="cat-chips" id="catChips">
         <button class="chip active" data-cat="全部">全部</button>
-        <button class="chip" data-cat="日常互动">日常互动</button>
-        <button class="chip" data-cat="舞蹈">舞蹈</button>
+        <button class="chip" data-cat="常用">常用</button>
+        <button class="chip" data-cat="行走">行走</button>
+        <button class="chip" data-cat="姿态">姿态</button>
+        <button class="chip" data-cat="交通手势">交通手势</button>
+        <button class="chip" data-cat="进阶">进阶</button>
+        <button class="chip" data-cat="格斗">格斗</button>
+        <button class="chip" data-cat="足球">足球</button>
         <button class="chip" data-cat="收藏">☆ 收藏</button>
       </div>
+
+      <p class="lib-hint">点卡片立即执行 · 长按加入队列</p>
 
       <div class="action-grid" id="actionGrid"></div>
       <div class="empty" id="actionEmpty" hidden>没有找到匹配的动作</div>
@@ -201,8 +208,8 @@
       <div class="settings-grid">
         <article class="panel">
           <h3>连接方式</h3>
-          <label>机器人服务地址<input id="serverUrl" placeholder="http://192.168.1.20:8765"></label>
-          <button class="primary wide" onclick="connectUrl()">连接网址服务</button>
+          <label>机器人服务地址<input id="serverUrl" placeholder="http://192.168.100.104:8795" inputmode="url" autocomplete="off"></label>
+          <button class="primary wide" onclick="connectUrl()">连接机器人</button>
           <button class="wide" onclick="connectBluetooth()">通过蓝牙连接</button>
           <button class="wide" onclick="connectSerial()">通过 USB 串口连接</button>
           <button class="wide" onclick="disconnect()">断开连接</button>

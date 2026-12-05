@@ -1,4 +1,4 @@
-# 心伴 Agent v0.1.3
+# 心伴 Agent v0.1.4
 
 **安卓 APK 扫码直下 · Windows 免安装 EXE · 国内 Gitee 直连**
 
@@ -39,14 +39,16 @@ APK 是原生 WebView 外壳（`com.xinban.agent`，minSdk 21 / targetSdk 35，R
 ---
 
 ## 二、当前包含
-- 响应式 Web/PWA 界面：首页、遥控器、动作中心、陪伴空间、模型与隐私设置。
-- 网址连接：访问本地桥接服务 `/api/status`。
-- Web Bluetooth / Web Serial 浏览器能力检测与设备选择入口。
-- Windows 本地桥接服务：AELOS USB CDC 串口 115200 8N1；发送 `0x83` 握手并检查响应尾字节。
-- 16 舵机控制帧的安全校验框架。
+- 响应式 Web/PWA 界面：首页、遥控器、动作中心、音乐中心、陪伴空间、设置。
+- **动作中心：乐聚官方 106 个动作**（7 类分组、搜索、收藏、队列），点卡片即下发。
+- 音乐中心：10 首离线曲库（Kevin MacLeod，CC BY 4.0），可与动作联动。
+- 两条控制通路：机器人 WiFi（ROS `/action_receive` 按名称）、电脑 USB 串口桥（`0x91` 按帧）。
+- Windows 本地桥接服务：AELOS USB CDC 115200 8N1，`0x83` 握手 → `0x22` 就绪 → `0x91` 帧 → `0xCC` 退出。
 
-## 三、重要硬件安全限制
-当前 `config.json` 中 `allow_hardware_write=false`，且动作帧字典为空。原因是已知协议帧头，但每个动作的完整 16 舵机角度序列和关节映射仍须按这台实体 AELOS 实测确认。程序不会伪造挥手、移动或急停帧。不要直接打开硬件写入开关；先填入经验证的动作帧并做架空/低速测试。
+## 三、硬件安全说明
+- 动作帧来自乐聚控制台官方数据，"站立"帧实测与固件一致，但**首次执行陌生动作（尤其是翻滚、劈叉、格斗类）请架空机器人或留出空间**，并先把速度调低。
+- USB 插着时下位机只走 USB 通道，UART 会全程静默；演示走 WiFi 时请拔掉 USB 线，机器人重启后由 ROS 接管串口。
+- 动作名不在机器人动作库中的 7 个（前倒地起身、后倒地起身、后蹲走1、右摆拳、左摆拳、右守门、左守门）只能通过电脑 USB 桥按帧播放。
 
 ## 四、Windows 源码运行
 1. 安装 Python 3.11+。
@@ -72,7 +74,33 @@ APK 是原生 WebView 外壳（`com.xinban.agent`，minSdk 21 / targetSdk 35，R
 
 ---
 
+## 动作库（乐聚官方 106 个动作）
+
+动作数据不是手写猜的，是从乐聚教育控制台打包产物里原样提取的：
+
+| 来源文件 | 内容 |
+| --- | --- |
+| `blockly/lejublocks/action_blocks_aelos_smart.js` | 95 个动作积木，含 `MOTOrigid16 / MOTOsetspeed / MOTOmove16 / MOTOwait` 序列 |
+| `blockly/lejublocks/smart_actions.js` | 12 个行走类动作（向前/后走、平移、转身） |
+| `blockly/lejublocks/language_cn.js` | 中文动作名 |
+
+`MOTOmove16(a,b,…,p)` 的 16 个参数就是下位机 `0x91` 帧的 16 路舵机角度，一一对应、单位一致（实测官方「站立」帧 `50 1E 64 64 5D 37 7C 64 78 AA 64 64 6B 91 4C 64` 与固件一致）。因此这 1046 帧可以直接下发，不需要二次换算。
+
+生成结果：`web/actions.json`，106 条 / 74 KB，字段 `id / name / cat / emoji / frames / n / dur`。
+
+两条执行通路：
+
+- **手机 App / 网页 → 机器人 WiFi**：`POST /api/play {name}`，机器人侧 `act.py` 调 ROS `/action_receive` 按名称执行（需机器人动作库里有该名字，99 个官方名全部命中）。
+- **电脑 USB 串口桥**：`POST /api/play {name, frames, hold}`，桥按帧逐条下发 `0x91` 并等 ACK，支持全部 105 个有帧的动作（「拥抱」官方没给帧，仅 WiFi 可执行）。
+
+---
+
 ## 更新日志
+
+### v0.1.4
+- **动作中心接入乐聚官方动作库**：从乐聚控制台 `action_blocks_aelos_smart.js` / `smart_actions.js` 提取 **106 个动作、1046 帧舵机角度**，按「常用 / 行走 / 姿态 / 交通手势 / 进阶 / 格斗 / 足球」七类分组，支持分类筛选、关键词搜索、收藏、队列。
+- 交互改为「点卡片立即执行、长按加入队列」；电脑端串口桥按帧下发 `0x91`（16 路角度），机器人端按名称走 ROS `/action_receive`。
+- APK 放开混合内容限制，修复 HTTPS 页面无法访问局域网 HTTP 服务、连接机器人被浏览器静默拦断的问题。
 
 ### v0.1.3
 - 移动端整体适配：顶部栏不再固定高度、分类条可横向滑动、动作卡片两列自适应、底部导航适配系统手势区，320–414px 宽度零横向溢出。
