@@ -13,3 +13,8 @@
 .install-txt small{font-size:11.5px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .install-bar .primary{background:#fff;color:#0e8f7a;font-weight:700;padding:8px 16px;border-radius:12px;border:0;font-size:13px;white-space:nowrap}
 .install-x{background:transparent;border:0;color:#fff;opacity:.75;font-size:15px;line-height:1;padding:4px 2px}
+
+/* 可点链接伪装成按钮（下载安装包） */
+a.btn-link{display:block;text-align:center;text-decoration:none;box-sizing:border-box;
+ padding:11px 16px;border-radius:12px;background:#eaf7f1;color:#0e8f7a;font-weight:600;font-size:14px}
+a.btn-link:active{background:#dcf1e8}

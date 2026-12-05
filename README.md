@@ -1,20 +1,27 @@
-# 心伴 Agent v0.1.1
+# 心伴 Agent v0.1.2
 
-**手机扫码直接装应用 · Windows 免安装 EXE · 国内 Gitee 直连下载**
+**安卓 APK 扫码直下 · Windows 免安装 EXE · 国内 Gitee 直连**
 
 ---
 
 ## 一、下载与安装（普通用户看这里）
 
-### 手机安装（推荐，团队成员用这个）
+### 安卓手机（推荐，团队成员用这个）
 
-![扫码安装](XinbanAgent-app-QR.png)
+![扫码下载安卓安装包](XinbanAgent-apk-QR.png)
 
-扫上面二维码 → 手机浏览器打开应用 → 点页面下方「立即安装」
+**扫上面二维码 → 浏览器直接开始下载 `.apk` → 点「打开」装到手机。**
 
-- **安卓（Chrome）**：点「立即安装」，或浏览器菜单「安装应用 / 添加到主屏幕」。
-- **iPhone（Safari）**：点底部「分享」→「添加到主屏幕」。
-- 装好后从桌面图标直接打开，全屏运行，后续更新自动生效，不用再扫码。
+1. 扫码后浏览器自动下载安装包（161 KB，几秒完成）。
+2. 下载完成点「打开」；若提示无权限，按引导允许「安装未知来源应用」。
+3. 装好后桌面出现「心伴」图标，直接点开即可，无需再扫码。
+
+备用下载地址（手填网址用）：
+
+- `https://xinban-agent-41064.app.workbuddy.host/XinbanAgent.apk?sharecode=WQRFLC65M5`
+- Gitee 发行版附件：[XinbanAgent.apk](https://gitee.com/sdf909046/xinban/releases/download/v0.1.1/XinbanAgent.apk)
+
+> iPhone 没有可安装的 APK，请用 Safari 打开网页版 `https://xinban-agent-41064.app.workbuddy.host/?sharecode=WQRFLC65M5`，点「分享」→「添加到主屏幕」。
 
 ### 电脑安装
 
@@ -24,7 +31,10 @@
 
 - EXE 直链为 Gitee 官方发行版附件，国内网络可直接下载，无需登录、无需 GitHub。
 - EXE 未做代码签名，首次运行 Windows Defender 可能提示「更多信息 → 仍要运行」，属正常现象。
-- 手机端不再下载 EXE：EXE 只能跑在 Windows 上，手机上请用上面的网页应用。
+
+### 关于安卓安装包
+
+APK 是原生 WebView 外壳（`com.xinban.agent`，minSdk 21 / targetSdk 35，RSA 2048 自签名），打开后加载线上网页端，因此网页端更新后 App 无需重装。未上架应用商店，安装时系统会提示"未知来源"，属正常。自签名证书指纹：`89:93:AD:5E:66:32:CF:04:10:C3:D1:58:EE:4E:8E:4B:87:6E:F3:C5:3F:24:2A:C4:8D:C6:C5:91:5D:44:CF:09`。
 
 ---
 
