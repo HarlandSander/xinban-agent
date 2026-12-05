@@ -1,0 +1,6 @@
+{
+  "serial": {"port": "", "baudrate": 115200, "timeout": 1.0},
+  "protocol": {"handshake": "83", "ready_ack_suffix": "83", "control_header": "9100000000100000", "exit": "CC", "angle_bytes": 16, "min_angle": 10, "max_angle": 190, "neutral": [100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]},
+  "verified_motion_frames": {},
+  "allow_hardware_write": false
+}
