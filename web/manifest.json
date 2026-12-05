@@ -1,1 +1,70 @@
-{"name":"心伴 Agent","short_name":"心伴","start_url":"/","display":"standalone","background_color":"#f4faf7","theme_color":"#17b88a","icons":[]}
+{
+  "id": "./",
+  "name": "心伴 Agent",
+  "short_name": "心伴",
+  "description": "心伴 Agent — AELOS 机器人控制与陪伴",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "https://xinban-agent-41064.app.workbuddy.host/?sharecode=WQRFLC65M5",
+  "scope": "https://xinban-agent-41064.app.workbuddy.host/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#f4faf7",
+  "theme_color": "#17b88a",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "遥控器",
+      "url": "https://xinban-agent-41064.app.workbuddy.host/?sharecode=WQRFLC65M5#remote",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "动作中心",
+      "url": "https://xinban-agent-41064.app.workbuddy.host/?sharecode=WQRFLC65M5#actions",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

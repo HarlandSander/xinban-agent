@@ -14,4 +14,4 @@ async function disconnect(){try{if(serialPort){await serialPort.close();serialPo
 async function stopRobot(){toast('急停请求：当前版本不会猜测或发送未经验证的停止帧。请使用机器人实体急停。')}
 document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>toast('移动指令「'+b.dataset.move+'」尚未绑定经实机验证的动作帧，未发送。'));
 function sendChat(){let i=document.getElementById('chatInput');if(!i.value.trim())return;toast('对话模型尚未接入；当前为界面演示。');i.value=''}
-renderActions();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+renderActions();if(location.hash){let p=location.hash.slice(1);if(document.getElementById(p))showPage(p)}if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

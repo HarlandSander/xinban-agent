@@ -1,24 +1,30 @@
 # 心伴 Agent v0.1.1
 
-**Windows 免安装单文件 EXE · Android / iOS 网页安装 · 国内 Gitee 直连下载**
+**手机扫码直接装应用 · Windows 免安装 EXE · 国内 Gitee 直连下载**
 
 ---
 
 ## 一、下载与安装（普通用户看这里）
 
-| 平台 | 怎么装 | 下载入口 |
+### 手机安装（推荐，团队成员用这个）
+
+![扫码安装](XinbanAgent-app-QR.png)
+
+扫上面二维码 → 手机浏览器打开应用 → 点页面下方「立即安装」
+
+- **安卓（Chrome）**：点「立即安装」，或浏览器菜单「安装应用 / 添加到主屏幕」。
+- **iPhone（Safari）**：点底部「分享」→「添加到主屏幕」。
+- 装好后从桌面图标直接打开，全屏运行，后续更新自动生效，不用再扫码。
+
+### 电脑安装
+
+| 平台 | 怎么装 | 入口 |
 | --- | --- | --- |
 | **Windows 10 / 11** | 免安装单文件，下载后双击运行 | **[⬇ 直接下载 XinbanAgent.exe（8.4 MB）](https://gitee.com/sdf909046/xinban/releases/download/v0.1.1/XinbanAgent.exe)** |
-| **Android** | Chrome 打开网页版 → 菜单「添加到主屏幕 / 安装应用」 | **[打开手机版网页](https://xinban-agent-41064.app.workbuddy.host/?sharecode=WQRFLC65M5)** |
-| **iOS** | Safari 打开网页版 → 分享 → 「添加到主屏幕」 | 同上 |
 
 - EXE 直链为 Gitee 官方发行版附件，国内网络可直接下载，无需登录、无需 GitHub。
-- 手机版是网页应用（PWA），不装 APK；加到主屏幕后图标和全屏体验与 App 一致，后续更新自动生效。
 - EXE 未做代码签名，首次运行 Windows Defender 可能提示「更多信息 → 仍要运行」，属正常现象。
-
-### 扫码直达本页
-
-![扫码访问](XinbanAgent-gitee-QR.png)
+- 手机端不再下载 EXE：EXE 只能跑在 Windows 上，手机上请用上面的网页应用。
 
 ---
 
