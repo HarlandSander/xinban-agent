@@ -1,11 +1,18 @@
 """Xinban Agent local bridge. Hardware writes are disabled until explicit verified frames are configured."""
 from __future__ import annotations
-import json, os, threading, time
+import json, os, sys, threading, time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-ROOT = Path(__file__).resolve().parents[1]
+def _base_dir():
+    """源码运行时取项目根目录；PyInstaller 单文件运行时取解包目录 _MEIPASS。
+    冻结后入口脚本位于 <_MEIPASS>/server.py，不能再按 parents[1] 推算。"""
+    if getattr(sys, 'frozen', False):
+        return Path(getattr(sys, '_MEIPASS', Path(sys.executable).resolve().parent))
+    return Path(__file__).resolve().parents[1]
+
+ROOT = _base_dir()
 WEB = ROOT / 'web'
 CONFIG = ROOT / 'config.json'
 DEFAULT = {
